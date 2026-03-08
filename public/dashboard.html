@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LastHope Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-wrap">
+      <div class="brand-strip">
+        <img src="/assets/logo.svg" alt="LastHope" />
+        <div>
+          <div class="kicker">Emergency Response Dashboard</div>
+          <div id="userBadge"></div>
+        </div>
+      </div>
+
+      <section class="dashboard-layout">
+        <article class="panel">
+          <div class="section-title">
+            <h2 style="margin: 0">Wallet Overview</h2>
+            <span class="kicker">Payout ledger totals</span>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric">
+              <small>Available treasury balance</small>
+              <strong id="walletTotalAmount">0</strong>
+              <span id="walletScope">Scope: user</span>
+            </div>
+            <div class="metric">
+              <small>Total donated</small>
+              <strong id="walletCompletedAmount">0</strong>
+              <span id="walletCompletedCount">Completed donations: 0</span>
+            </div>
+            <div class="metric">
+              <small>Total paid out</small>
+              <strong id="walletPendingAmount">0</strong>
+              <span id="walletTotalCount">Total payouts: 0</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="section-title">
+            <h2 style="margin: 0">Donate To Total Wallet</h2>
+            <span class="kicker">Fund emergency payouts</span>
+          </div>
+
+          <form id="donationForm">
+            <div class="inline-2">
+              <div>
+                <label for="donationAmountMinor">Donation amount (minor unit)</label>
+                <input id="donationAmountMinor" name="amountMinor" type="number" step="1" min="1" required />
+              </div>
+              <div style="display: flex; align-items: end">
+                <button class="btn btn-primary" type="submit" style="width: 100%">Start donation approval</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="table-wrap" style="margin-top: 12px">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Status</th>
+                  <th>Amount</th>
+                  <th>Approval</th>
+                  <th>Finalize</th>
+                </tr>
+              </thead>
+              <tbody id="donationRows"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="section-title">
+            <h2 style="margin: 0">Profile</h2>
+            <div>
+              <button id="refreshBtn" class="btn btn-secondary" type="button">Refresh</button>
+              <button id="logoutBtn" class="btn btn-danger" type="button">Logout</button>
+            </div>
+          </div>
+
+          <form id="profileForm">
+            <div class="inline-2">
+              <div>
+                <label for="profileFullName">Full name</label>
+                <input id="profileFullName" name="fullName" required />
+              </div>
+              <div>
+                <label for="profileCity">City</label>
+                <input id="profileCity" name="city" required />
+              </div>
+            </div>
+
+            <div>
+              <label for="profileWalletAddress">Wallet address URL (receiver)</label>
+              <input id="profileWalletAddress" name="walletAddressUrl" required />
+            </div>
+
+            <div class="inline-2">
+              <div>
+                <label for="profileLatitude">Latitude</label>
+                <input id="profileLatitude" name="latitude" type="number" step="0.0001" required />
+              </div>
+              <div>
+                <label for="profileLongitude">Longitude</label>
+                <input id="profileLongitude" name="longitude" type="number" step="0.0001" required />
+              </div>
+            </div>
+
+            <div>
+              <label for="profileBio">Bio</label>
+              <textarea id="profileBio" name="bio"></textarea>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Save profile</button>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="section-title">
+            <h2 style="margin: 0">Submit Incident</h2>
+            <span class="kicker">AI risk + auto payout trigger</span>
+          </div>
+
+          <form id="incidentForm">
+            <div>
+              <label for="incidentTitle">Title</label>
+              <input id="incidentTitle" name="title" required />
+            </div>
+
+            <div>
+              <label for="incidentDescription">Description</label>
+              <textarea id="incidentDescription" name="description" required></textarea>
+            </div>
+
+            <div class="inline-3">
+              <div>
+                <label for="incidentLatitude">Latitude (optional)</label>
+                <input id="incidentLatitude" name="latitude" type="number" step="0.0001" />
+              </div>
+              <div>
+                <label for="incidentLongitude">Longitude (optional)</label>
+                <input id="incidentLongitude" name="longitude" type="number" step="0.0001" />
+              </div>
+              <div>
+                <label for="incidentAmountMinor">Payout Amount (minor unit)</label>
+                <input id="incidentAmountMinor" name="amountMinor" type="number" step="1" />
+              </div>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Analyze + start payout</button>
+          </form>
+
+          <div id="actionStatus" class="status-box">Ready.</div>
+        </article>
+
+        <article class="panel">
+          <div class="section-title">
+            <h2 style="margin: 0">Payout Queue</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Incident</th>
+                  <th>Status</th>
+                  <th>Amount</th>
+                  <th>Approval</th>
+                  <th>Finalize</th>
+                </tr>
+              </thead>
+              <tbody id="payoutRows"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="section-title">
+            <h2 style="margin: 0">Incident History</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Risk</th>
+                  <th>Status</th>
+                  <th>Summary</th>
+                </tr>
+              </thead>
+              <tbody id="incidentRows"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article id="adminPanel" class="panel hidden">
+          <div class="section-title">
+            <h2 style="margin: 0">Admin Controls</h2>
+            <span class="kicker">Danger zones + users + global payouts</span>
+          </div>
+
+          <div class="card-grid">
+            <form id="zoneForm">
+              <h3 style="margin-bottom: 8px">Add Danger Zone</h3>
+              <div class="inline-3">
+                <div>
+                  <label for="zoneName">Name</label>
+                  <input id="zoneName" name="name" required />
+                </div>
+                <div>
+                  <label for="zoneRadius">Radius (km)</label>
+                  <input id="zoneRadius" name="radiusKm" type="number" step="0.1" required />
+                </div>
+                <div>
+                  <label for="zoneSeverity">Severity (1-10)</label>
+                  <input id="zoneSeverity" name="severity" type="number" min="1" max="10" required />
+                </div>
+              </div>
+
+              <div class="inline-2">
+                <div>
+                  <label for="zoneLatitude">Latitude</label>
+                  <input id="zoneLatitude" name="latitude" type="number" step="0.0001" required />
+                </div>
+                <div>
+                  <label for="zoneLongitude">Longitude</label>
+                  <input id="zoneLongitude" name="longitude" type="number" step="0.0001" required />
+                </div>
+              </div>
+
+              <button class="btn btn-secondary" type="submit">Create zone</button>
+            </form>
+
+            <div>
+              <h3 style="margin-top: 0">Users</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Email</th>
+                      <th>Role</th>
+                      <th>City</th>
+                      <th>Incidents</th>
+                    </tr>
+                  </thead>
+                  <tbody id="userRows"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="/dashboard.js" defer></script>
+  </body>
+</html>

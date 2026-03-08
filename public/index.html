@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LastHope | Emergency Payout Network</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-wrap">
+      <div class="brand-strip">
+        <img src="/assets/logo.svg" alt="LastHope" />
+        <span class="kicker">Interledger + AI + SQLite + ClickHouse</span>
+      </div>
+
+      <section class="grid-2">
+        <article class="panel hero">
+          <h1>Coordinate emergency reports, analyze risk, and trigger Interledger payouts fast.</h1>
+          <p>
+            LastHope is a demo platform where users register with wallet + location data,
+            submit incident reports, and receive interactive Open Payments payouts when risk is
+            high.
+          </p>
+          <p>
+            Flow: Sign up -> Submit incident -> AI risk scoring + danger-zone match ->
+            Open Payments grant link -> Approve in wallet -> Finalize payout.
+          </p>
+
+          <div class="metric-row">
+            <div class="metric">
+              <small>Auth</small>
+              <strong>SQLite</strong>
+              <span>Temporary local accounts + admin role</span>
+            </div>
+            <div class="metric">
+              <small>Money Rail</small>
+              <strong>Interledger</strong>
+              <span>Incoming payment, quote, grants, outgoing payment</span>
+            </div>
+            <div class="metric">
+              <small>Analytics</small>
+              <strong>ClickHouse</strong>
+              <span>Tracks payout lifecycle and review activity</span>
+            </div>
+          </div>
+
+          <p class="kicker" style="margin-top: 18px">
+            Demo admin: admin@lasthope.local / admin123!
+          </p>
+        </article>
+
+        <article class="panel">
+          <div class="tab-buttons">
+            <button class="tab-btn active" data-tab="register" type="button">Register</button>
+            <button class="tab-btn" data-tab="login" type="button">Login</button>
+          </div>
+
+          <form id="registerForm" data-panel="register">
+            <div class="inline-2">
+              <div>
+                <label for="regFullName">Full name</label>
+                <input id="regFullName" name="fullName" required />
+              </div>
+              <div>
+                <label for="regCity">City</label>
+                <input id="regCity" name="city" required />
+              </div>
+            </div>
+
+            <div class="inline-2">
+              <div>
+                <label for="regEmail">Email</label>
+                <input id="regEmail" name="email" type="email" required />
+              </div>
+              <div>
+                <label for="regPassword">Password</label>
+                <input id="regPassword" name="password" type="password" required />
+              </div>
+            </div>
+
+            <div>
+              <label for="regWallet">Wallet address URL (receiver)</label>
+              <input id="regWallet" name="walletAddressUrl" placeholder="https://ilp.interledger-test.dev/your-user" required />
+            </div>
+
+            <div class="inline-2">
+              <div>
+                <label for="regLat">Latitude</label>
+                <input id="regLat" name="latitude" type="number" step="0.0001" required />
+              </div>
+              <div>
+                <label for="regLon">Longitude</label>
+                <input id="regLon" name="longitude" type="number" step="0.0001" required />
+              </div>
+            </div>
+
+            <div>
+              <label for="regBio">Profile notes</label>
+              <textarea id="regBio" name="bio" placeholder="Any context for responders"></textarea>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Create account</button>
+          </form>
+
+          <form id="loginForm" class="hidden" data-panel="login">
+            <div>
+              <label for="loginEmail">Email</label>
+              <input id="loginEmail" name="email" type="email" required />
+            </div>
+            <div>
+              <label for="loginPassword">Password</label>
+              <input id="loginPassword" name="password" type="password" required />
+            </div>
+            <button class="btn btn-primary" type="submit">Login</button>
+          </form>
+
+          <div id="authStatus" class="status-box">Waiting for action.</div>
+        </article>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
